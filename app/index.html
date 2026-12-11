@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Task Manager</h1>
+        <p>Manage Your Study Tasks Easily</p>
+        <link rel="stylesheet" href="style.css">
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Add New Task</h2>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task"
+            >
+
+            <button onclick="addTask()">Add Task</button>
+        </section>
+
+        <section>
+            <h2>My Tasks</h2>
+            <ul id="taskList"></ul>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

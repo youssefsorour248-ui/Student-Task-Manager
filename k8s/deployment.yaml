@@ -1,0 +1,42 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: student-task-manager
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: student-task-manager
+
+  template:
+    metadata:
+      labels:
+        app: student-task-manager
+
+    spec:
+      containers:
+        - name: student-task-manager
+          image: youssefen/student-task-manager:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: student-task-manager-service
+
+spec:
+  type: ClusterIP
+  selector:
+    app: student-task-manager
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
